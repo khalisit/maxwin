@@ -13,7 +13,7 @@ workflows:
         - ~/Library/Caches/CocoaPods
 
     environment:
-      flutter: default
+      flutter: stable
       xcode: latest
       cocoapods: default
 
