@@ -67,9 +67,9 @@
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
 		<key>NSCameraUsageDescription</key>
-		<string>MaxWin needs camera access for in-app features.</string>
+		<string>MaxWin uses your camera to capture photos and scan codes within the app, for example to take a profile photo or capture a document or receipt to upload to your account.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>MaxWin needs photo library access for uploads.</string>
+		<string>MaxWin uses your photo library so you can select and upload existing photos from your device, for example to update your profile picture or attach an image to a support request.</string>
 		<key>ITSAppUsesNonExemptEncryption</key>
 		<false/>
 		<key>io.flutter.embedded_views_preview</key>
