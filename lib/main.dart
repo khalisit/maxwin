@@ -103,7 +103,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   Future<void> _bootstrap() async {
     await _checkConnectivity();
-    await _requestRuntimePermissions();
     _connectivitySub = Connectivity().onConnectivityChanged.listen((results) {
       final offline = results.every((r) => r == ConnectivityResult.none);
       if (offline != _isOffline && mounted) {
@@ -124,14 +123,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   Future<void> _checkConnectivity() async {
     final results = await Connectivity().checkConnectivity();
     _isOffline = results.every((r) => r == ConnectivityResult.none);
-  }
-
-  Future<void> _requestRuntimePermissions() async {
-    try {
-      await Permission.camera.request();
-    } catch (_) {
-      // Camera is optional; the web content may request it later.
-    }
   }
 
   InAppWebViewSettings _settings() {
@@ -335,6 +326,16 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                   r != PermissionResourceType.CAMERA_AND_MICROPHONE,
             )
             .toList();
+        if (allowed.contains(PermissionResourceType.CAMERA)) {
+          try {
+            final status = await Permission.camera.request();
+            if (!status.isGranted) {
+              allowed.remove(PermissionResourceType.CAMERA);
+            }
+          } catch (_) {
+            allowed.remove(PermissionResourceType.CAMERA);
+          }
+        }
         return PermissionResponse(
           resources: allowed,
           action: allowed.isEmpty
